@@ -81,10 +81,11 @@ root.addEventListener("click", e => {
     state.poll = b.dataset.poll;
     const el = document.getElementById("poll-feedback");
     document.querySelectorAll("[data-poll]").forEach(x => x.classList.toggle("selected", x === b));
-    el.className = "answer-feedback " + (state.poll === "si" ? "is-correct" : "is-incorrect");
-    el.innerHTML = state.poll === "si"
-      ? "<strong>Correcto.</strong> Sí. Si queremos listar todas las razas, debemos conservar la tabla RAZA. Un LEFT JOIN con RAZA a la izquierda permite incluir también las razas sin personajes."
-      : "<strong>No es la mejor opción.</strong> La pregunta pide todas las razas, incluso las que no tienen personajes. Si usamos solo coincidencias, esas razas desaparecerían del resultado.";
+    const ok = state.poll === "LEFT";
+    el.className = "answer-feedback " + (ok ? "is-correct" : "is-incorrect");
+    el.innerHTML = ok
+      ? "<strong>Correcto.</strong> Debemos utilizar LEFT JOIN colocando RAZA a la izquierda de la consulta. Así aparecerán todas las razas, aunque alguna no tenga personajes relacionados. En esos casos, los datos del personaje aparecerán como NULL."
+      : "<strong>Revisa tu elección.</strong> La consulta debe conservar todas las razas, incluso las que no tienen personajes. Para lograrlo, RAZA debe estar a la izquierda de LEFT JOIN.";
     return;
   }
   if (b.dataset.answer) {

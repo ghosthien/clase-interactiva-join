@@ -1,29 +1,29 @@
 export const factions = [
-  { id: 1, nombre: "Alianza", capital: "Ventormenta", lider: "Alto rey" },
-  { id: 2, nombre: "Horda", capital: "Orgrimmar", lider: "Jefe de guerra" },
-  { id: 3, nombre: "Neutral", capital: "Dalaran", lider: "Consejo" }
+  { id: 1, nombre: "Alianza", capital: "Ventormenta", lider: "Consejo de la Alianza" },
+  { id: 2, nombre: "Horda", capital: "Orgrimmar", lider: "Consejo de la Horda" },
+  { id: 3, nombre: "Neutral", capital: "Dalaran", lider: "Consejo de Kirin Tor" }
 ];
 
 export const razas = [
-  { id: 1, nombre: "Humano", faccion: 1, continente: "Reinos del Este", esperanza: "Versátil" },
-  { id: 2, nombre: "Orco", faccion: 2, continente: "Kalimdor", esperanza: "Resistente" },
-  { id: 3, nombre: "Elfo nocturno", faccion: 1, continente: "Kalimdor", esperanza: "Ágil" },
-  { id: 4, nombre: "Enano", faccion: 1, continente: "Khaz Modan", esperanza: "Resistente" },
-  { id: 5, nombre: "No-muerto", faccion: 2, continente: "Reinos del Este", esperanza: "Tenaz" },
-  { id: 6, nombre: "Tauren", faccion: 2, continente: "Kalimdor", esperanza: "Fuerte" },
-  { id: 7, nombre: "Goblin", faccion: 2, continente: "Kezan", esperanza: "Ingenioso" },
-  { id: 8, nombre: "Pandaren", faccion: 3, continente: "Pandaria", esperanza: "Equilibrado" }
+  { id: 1, nombre: "Humano", faccion: 1, continente: "Reinos del Este", rasgo: "Versatilidad" },
+  { id: 2, nombre: "Orco", faccion: 2, continente: "Kalimdor", rasgo: "Resistencia" },
+  { id: 3, nombre: "Elfo nocturno", faccion: 1, continente: "Kalimdor", rasgo: "Agilidad" },
+  { id: 4, nombre: "Enano", faccion: 1, continente: "Khaz Modan", rasgo: "Fortaleza" },
+  { id: 5, nombre: "No-muerto", faccion: 2, continente: "Reinos del Este", rasgo: "Tenacidad" },
+  { id: 6, nombre: "Tauren", faccion: 2, continente: "Kalimdor", rasgo: "Fuerza" },
+  { id: 7, nombre: "Goblin", faccion: 2, continente: "Kezan", rasgo: "Ingenio" },
+  { id: 8, nombre: "Pandaren", faccion: 3, continente: "Pandaria", rasgo: "Equilibrio" }
 ];
 
 export const personajes = [
-  { id: 101, nombre: "Aelric", nivel: 42, clase: "Paladín", servidor: "Quel'Thalas", raza: 1 },
-  { id: 102, nombre: "Morgha", nivel: 38, clase: "Guerrero", servidor: "Ragnaros", raza: 2 },
-  { id: 103, nombre: "Sylwen", nivel: 60, clase: "Druida", servidor: "Quel'Thalas", raza: 3 },
-  { id: 104, nombre: "Bruni", nivel: 24, clase: "Cazador", servidor: "Drakkari", raza: 4 },
-  { id: 105, nombre: "Vark", nivel: 18, clase: "Chamán", servidor: "Ragnaros", raza: 2 },
-  { id: 106, nombre: "Nyxara", nivel: 51, clase: "Bruja", servidor: "Ragnaros", raza: 5 },
-  { id: 107, nombre: "Oron", nivel: 33, clase: "Druida", servidor: "Ragnaros", raza: 6 },
-  { id: 108, nombre: "Rukha", nivel: 12, clase: "Monje", servidor: "Exodar", raza: null }
+  { id: 101, nombre: "Aelric", clase: "Paladín", nivel: 42, servidor: "Quel'Thalas", estado: "Activo", raza: 1 },
+  { id: 102, nombre: "Morgha", clase: "Guerrero", nivel: 38, servidor: "Ragnaros", estado: "Activo", raza: 2 },
+  { id: 103, nombre: "Sylwen", clase: "Druida", nivel: 60, servidor: "Quel'Thalas", estado: "Activo", raza: 3 },
+  { id: 104, nombre: "Bruni", clase: "Cazador", nivel: 24, servidor: "Drakkari", estado: "Activo", raza: 4 },
+  { id: 105, nombre: "Vark", clase: "Chamán", nivel: 18, servidor: "Ragnaros", estado: "Activo", raza: 2 },
+  { id: 106, nombre: "Nyxara", clase: "Bruja", nivel: 51, servidor: "Ragnaros", estado: "Activo", raza: 5 },
+  { id: 107, nombre: "Oron", clase: "Druida", nivel: 33, servidor: "Ragnaros", estado: "Activo", raza: 6 },
+  { id: 108, nombre: "Rukha", clase: "Monje", nivel: 12, servidor: "Exodar", estado: "Borrador", raza: null }
 ];
 
 export const profesiones = [
@@ -39,16 +39,6 @@ export const personajeProfesion = [
   { personaje: 105, profesion: 4, nivel: 65 }, { personaje: 106, profesion: 5, nivel: 190 },
   { personaje: 107, profesion: 6, nivel: 120 }
 ];
-
-export function joinPersonajeRazaFaccion(tipo) {
-  const base = tipo === "RIGHT" ? razas : personajes;
-  if (tipo === "INNER") return personajes.filter(p => p.raza !== null).map(p => combinar(p));
-  if (tipo === "LEFT") return personajes.map(p => combinar(p));
-  return base.map(r => {
-    const p = personajes.find(personaje => personaje.raza === r.id);
-    return combinar(p || null, r);
-  });
-}
 
 function combinar(personaje, razaForzada = null) {
   const raza = razaForzada || razas.find(r => r.id === personaje?.raza) || null;
@@ -67,29 +57,39 @@ function combinar(personaje, razaForzada = null) {
   };
 }
 
+export function joinPersonajeRazaFaccion(tipo) {
+  if (tipo === "INNER") {
+    return personajes.filter(p => p.raza !== null)
+      .map(p => combinar(p));
+  }
+  if (tipo === "LEFT") {
+    return personajes.map(p => combinar(p));
+  }
+  return razas.flatMap(r => {
+    const relacionados = personajes.filter(p => p.raza === r.id);
+    return relacionados.length
+      ? relacionados.map(p => combinar(p, r))
+      : [combinar(null, r)];
+  });
+}
+
 export const joinDefinitions = {
   INNER: {
     label: "INNER JOIN",
-    meaning: "Solo devuelve personajes que tienen una raza relacionada y una facción asociada.",
-    sql: "SELECT p.nombre, p.clase, r.nombre AS raza, f.nombre AS faccion\nFROM personaje AS p\nINNER JOIN raza AS r ON r.id_raza = p.id_raza\nINNER JOIN faccion AS f ON f.id_faccion = r.id_faccion;",
-    left: "personaje",
-    right: "raza",
-    result: "Coincidencias en las relaciones"
+    meaning: "Devuelve únicamente personajes que tienen una raza relacionada y cuya raza pertenece a una facción.",
+    sql: "SELECT p.nombre, p.clase, p.nivel, r.nombre AS raza, f.nombre AS faccion, f.capital\nFROM personaje AS p\nINNER JOIN raza AS r ON r.id_raza = p.id_raza\nINNER JOIN faccion AS f ON f.id_faccion = r.id_faccion;",
+    result: "Solo filas con coincidencia"
   },
   LEFT: {
     label: "LEFT JOIN",
-    meaning: "Conserva todos los personajes. Si alguno no tiene raza, los campos de raza y facción aparecen como NULL.",
-    sql: "SELECT p.nombre, p.clase, r.nombre AS raza, f.nombre AS faccion\nFROM personaje AS p\nLEFT JOIN raza AS r ON r.id_raza = p.id_raza\nLEFT JOIN faccion AS f ON f.id_faccion = r.id_faccion;",
-    left: "personaje",
-    right: "raza",
+    meaning: "Conserva todos los personajes. Si el registro está en borrador y aún no tiene raza, las columnas de raza y facción aparecerán como NULL.",
+    sql: "SELECT p.nombre, p.clase, p.nivel, r.nombre AS raza, f.nombre AS faccion, f.capital\nFROM personaje AS p\nLEFT JOIN raza AS r ON r.id_raza = p.id_raza\nLEFT JOIN faccion AS f ON f.id_faccion = r.id_faccion;",
     result: "Todos los personajes + coincidencias"
   },
   RIGHT: {
     label: "RIGHT JOIN",
-    meaning: "Conserva todas las razas. Las razas sin personajes también aparecen; los datos del personaje quedan como NULL.",
-    sql: "SELECT p.nombre, p.clase, r.nombre AS raza, f.nombre AS faccion\nFROM personaje AS p\nRIGHT JOIN raza AS r ON r.id_raza = p.id_raza\nLEFT JOIN faccion AS f ON f.id_faccion = r.id_faccion;",
-    left: "personaje",
-    right: "raza",
+    meaning: "Conserva todas las razas. Las que aún no tienen personajes también aparecen; los campos del personaje quedan como NULL.",
+    sql: "SELECT p.nombre, p.clase, p.nivel, r.nombre AS raza, f.nombre AS faccion, f.capital\nFROM personaje AS p\nRIGHT JOIN raza AS r ON r.id_raza = p.id_raza\nLEFT JOIN faccion AS f ON f.id_faccion = r.id_faccion;",
     result: "Todas las razas + coincidencias"
   }
 };

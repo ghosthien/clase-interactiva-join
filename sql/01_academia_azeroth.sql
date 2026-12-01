@@ -1,5 +1,5 @@
 -- LA FORJA DEL JOIN | ACADEMIA DE AZEROTH
--- MySQL 8.0+ | 100 registros por cada una de las cinco tablas.
+-- MySQL 8.0.16+ | 100 registros por cada una de las cinco tablas.
 -- Charset utf8mb4 y collation utf8mb4_general_ci.
 -- ADVERTENCIA: elimina las tablas existentes de academia_azeroth.
 CREATE DATABASE IF NOT EXISTS academia_azeroth

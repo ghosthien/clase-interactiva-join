@@ -10,6 +10,7 @@ Proyecto didáctico interactivo para trabajar **INNER JOIN, LEFT JOIN y RIGHT JO
 4. Abre `index.html` y selecciona **Open with Live Server**.
 5. Ejecuta `sql/01_academia_azeroth.sql` en MySQL Workbench para crear y poblar la base de datos.
 6. Usa `sql/02_consultas_join.sql` para revisar las consultas SQL.
+7. Durante la misión colaborativa, trabaja en MySQL Workbench con la base `academia_azeroth` que entregará el docente.
 
 No requiere Node.js, compilación ni credenciales. El simulador del navegador trabaja con un conjunto de datos local de demostración y no se conecta directamente a MySQL.
 
@@ -28,8 +29,9 @@ No requiere Node.js, compilación ni credenciales. El simulador del navegador tr
 - Activación de conocimientos previos.
 - Explicación de INNER, LEFT y RIGHT JOIN.
 - Simulador de resultados y valores NULL.
-- Misión colaborativa con relación N:N y tabla puente.
-- Ticket de salida metacognitivo 3–2–1.
+- Misión colaborativa: los equipos ejecutan consultas en MySQL sobre la base entregada por el docente, trabajando la relación N:N y su tabla puente.
+- Demostración guiada de INNER JOIN, LEFT JOIN y RIGHT JOIN en el motor SQL.
+- Prueba final interactiva con tres desafíos, uno por cada tipo de JOIN.
 - Guía del facilitador.
 
 ## Base de datos de práctica

@@ -107,7 +107,7 @@ export function render(section, state) {
     </section>`;
 
   return head("GUÍA DEL FACILITADOR", "Orientaciones para conducir la sesión", "Secuencia, preguntas y evidencias para acompañar el aprendizaje.") +
-    `<section class="panel"><h2>Planificación sugerida</h2><div class="timeline"><div>0–8 min · Activación y predicciones</div><div>8–20 min · Modelo relacional y tablas</div><div>20–40 min · JOIN visual y consulta SQL</div><div>40–58 min · Simulador y verificación</div><div>58–80 min · Misión colaborativa</div><div>80–90 min · Desafío final y síntesis</div></div></section>
+    `<section class="panel"><h2>Planificación sugerida</h2><div class="timeline"><div>0–8 min · Activación y predicciones</div><div>8–20 min · Modelo relacional y tablas</div><div>20–40 min · JOIN visual y consulta SQL</div><div>40–58 min · Simulador y verificación</div><div>58–80 min · Misión colaborativa</div><div>80–90 min · Demostración SQL y prueba de la forja</div></div></section>
     <section class="panel"><h2>Preguntas para verificar comprensión</h2><ul><li>¿Qué tabla queda a la izquierda de JOIN?</li><li>¿Qué registros se conservan aunque no exista coincidencia?</li><li>¿Por qué aparece NULL en algunas columnas?</li><li>¿Qué claves permiten relacionar las tres tablas?</li></ul></section>
     <section class="panel"><h2>Participación</h2><p>Solicitar primero una predicción, dar tiempo para pensar y luego mostrar el resultado. Permitir respuestas orales, escritas o en pareja.</p></section>`;
 }

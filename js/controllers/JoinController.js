@@ -19,6 +19,30 @@ function show(section) {
   document.getElementById("crumb-current").textContent = labels[sections.indexOf(section)] || "INICIO";
   document.getElementById("progress-fill").style.width = (Math.max(0, sections.indexOf(section)) / 5 * 100) + "%";
   document.getElementById("progress-label").textContent = "Ruta " + Math.max(0, sections.indexOf(section)) + " de 5";
+  if (section === "cierre") restoreForgeState();
+}
+function restoreForgeState() {
+  const messages = {
+    inner: "INNER JOIN devuelve únicamente filas que coinciden en las tablas relacionadas.",
+    left: "LEFT JOIN conserva todos los personajes, incluido Rukha, aunque sus datos de raza sean NULL.",
+    right: "RIGHT JOIN conserva todas las razas, incluidas Goblin y Pandaren, aunque no tengan personajes."
+  };
+  for (const key of ["inner", "left", "right"]) {
+    const selected = state.forge[key].choice;
+    document.querySelectorAll('[data-forge="' + key + '"]').forEach(option =>
+      option.classList.toggle("selected", option.dataset.choice === selected)
+    );
+    const feedback = document.getElementById("forge-feedback-" + key);
+    if (!feedback) continue;
+    if (state.forge[key].done) {
+      feedback.className = "final-feedback is-correct";
+      feedback.innerHTML = "<div class='victory-sword'>⚔</div><strong>¡Correcto!</strong><p>" + messages[key] + "</p>";
+    } else if (selected) {
+      feedback.className = "final-feedback";
+      feedback.textContent = "Alternativa seleccionada. Pulsa «Comprobar respuesta».";
+    }
+  }
+  updateForgeProgress();
 }
 function toast(message) {
   const t = document.getElementById("toast");

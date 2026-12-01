@@ -67,3 +67,60 @@
 .forge-victory h2{margin:5px 0}
 @media(max-width:1100px){.forge-grid{grid-template-columns:1fr 1fr}.forge-question>p{min-height:0}}
 @media(max-width:760px){.forge-grid{grid-template-columns:1fr}.forge-question>p{min-height:0}.forge-actions{margin-top:20px}.query-heading{align-items:flex-start}}
+
+/* Misión del clan: desafío visual y práctica en el motor SQL */
+.mission-tables{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin:20px 0}
+.mission-personajes{border-top:3px solid var(--cyan)}
+.mission-razas{border-top:3px solid var(--violet)}
+.mission-question{margin-top:20px;padding:clamp(16px,3vw,26px);border:1px solid var(--line);border-radius:14px;background:#111a2c}
+.mission-question h3{font-size:1.35rem;margin:5px 0}
+.mission-choices{gap:12px}
+.mission-justification{margin:18px 0 10px}
+.mission-justification textarea{min-height:88px;resize:vertical}
+.mission-hint-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hint-button{border:1px solid #52617d;border-radius:8px;background:#202d46;color:#dce8ff;padding:8px 12px;font-weight:700;cursor:pointer}
+.hint-button:hover{border-color:var(--mint);color:var(--mint)}
+.mission-hint-row .task-hint{flex:1 1 260px;margin:0}
+.mission-check{margin-top:14px;min-width:210px}
+.mysql-practice{margin-top:22px}
+.mysql-instructions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px}
+.mysql-instructions div{display:flex;gap:10px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:10px;background:#111a2c}
+.mysql-instructions b{color:var(--mint);font-size:1.1rem}
+.mysql-instructions span{font-size:.86rem;color:var(--muted)}
+.sql-task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sql-task{padding:17px;border:1px solid var(--line);border-radius:12px;background:#111a2c;min-width:0}
+.sql-task-head{display:flex;justify-content:space-between;color:var(--mint);font-size:.7rem;font-weight:800;letter-spacing:.1em}
+.sql-task h3{margin:8px 0;font-size:1.05rem}
+.sql-task>p{color:var(--muted);font-size:.91rem;line-height:1.55}
+.task-hint{padding:10px 12px;border-left:3px solid var(--amber);border-radius:6px;background:#292638;color:#f4ddb4!important;margin:10px 0}
+.sql-task [hidden],.mission-question [hidden]{display:none}
+.deliverable{margin-top:22px}
+.footer-actions{margin-top:18px}
+.teacher-demo{padding:clamp(18px,3vw,30px)}
+.teacher-query{border-top:1px solid var(--line);padding:18px 0 10px;margin-top:18px}
+.query-heading{display:flex;align-items:center;gap:12px}
+.query-heading h3{margin:0}
+.query-heading p{margin:3px 0;color:var(--muted);font-size:.9rem}
+.query-icon{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:50%;background:#203c45;color:var(--mint);font-weight:800}
+.query-prompt{border-left:3px solid var(--cyan);padding:8px 12px;background:#111d30;color:var(--muted);border-radius:5px}
+.demo-note{padding:14px 16px;border:1px solid #52617d;background:#16243a;border-radius:10px;color:#dce8ff}
+.forge-progress{display:inline-block;margin:10px auto 22px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:#111a2c;color:var(--mint);font-weight:700}
+.forge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left;margin-top:8px}
+.forge-question{display:flex;flex-direction:column;min-width:0;padding:18px;background:#111a2c;border:1px solid var(--line);border-radius:14px}
+.forge-question-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.forge-number{font-size:.7rem;letter-spacing:.14em;font-weight:800;color:var(--amber)}
+.forge-symbol{font-size:1.35rem;color:var(--amber)}
+.forge-question h3{font-size:1.1rem;margin:0 0 9px}
+.forge-question>p{color:var(--muted);font-size:.9rem;line-height:1.55;min-height:88px;margin:0 0 14px}
+.forge-choices{display:grid;gap:8px;margin-top:auto}
+.forge-choices .small-choice{width:100%;text-align:center;padding:10px 12px}
+.forge-actions{display:flex;justify-content:center;margin-top:24px}
+.forge-check{width:100%;max-width:250px;min-height:44px}
+.forge-question .final-feedback{margin:18px 0 0;flex:1;font-size:.88rem}
+.forge-question .victory-sword{font-size:1.8rem}
+.forge-victory{margin-top:22px;padding:26px;border-radius:16px;border:1px solid #287d5b;background:#102c27;color:#c4ffe3}
+.forge-victory[hidden]{display:none}
+.victory-swords{font-size:3rem;color:var(--amber);letter-spacing:.18em;animation:sword-rise .7s ease-out}
+.forge-victory h2{margin:5px 0}
+@media(max-width:1100px){.mission-tables{grid-template-columns:1fr 1fr}.mysql-instructions{grid-template-columns:1fr 1fr}.forge-grid{grid-template-columns:1fr 1fr}.forge-question>p{min-height:0}}
+@media(max-width:760px){.mission-tables,.sql-task-grid{grid-template-columns:1fr}.mysql-instructions{grid-template-columns:1fr}.forge-grid{grid-template-columns:1fr}.forge-question>p{min-height:0}.forge-actions{margin-top:20px}.query-heading{align-items:flex-start}}

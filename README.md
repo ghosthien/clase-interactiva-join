@@ -29,9 +29,9 @@ No requiere Node.js, compilación ni credenciales. El simulador del navegador tr
 - Activación de conocimientos previos.
 - Explicación de INNER, LEFT y RIGHT JOIN.
 - Simulador de resultados y valores NULL.
-- Misión colaborativa: los equipos ejecutan consultas en MySQL sobre la base entregada por el docente, trabajando la relación N:N y su tabla puente.
-- Demostración guiada de INNER JOIN, LEFT JOIN y RIGHT JOIN en el motor SQL.
-- Prueba final interactiva con tres desafíos, uno por cada tipo de JOIN.
+- Misión colaborativa: resolución visual de un caso con PERSONAJE y RAZA, seguida de seis ejercicios en MySQL sobre la base entregada por el docente.
+- Puesta en común docente con consultas INNER JOIN, LEFT JOIN y RIGHT JOIN.
+- Cierre metacognitivo independiente con tres desafíos interactivos, uno por cada tipo de JOIN.
 - Guía del facilitador.
 
 ## Base de datos de práctica

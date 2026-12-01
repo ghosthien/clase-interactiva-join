@@ -1,4 +1,4 @@
-import { factions, razas, personajes, joinPersonajeRazaFaccion, joinDefinitions } from "../models/JoinModel.js?v=20261130-forja3";
+import { factions, razas, personajes, joinPersonajeRazaFaccion, joinDefinitions } from "../models/JoinModel.js?v=20261130-mision6";
 
 const esc = value => String(value ?? "NULL").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const head = (kicker, title, subtitle) => `<header class="page-head"><p class="section-kicker">${kicker}</p><h1 class="page-title">${title}</h1><p class="page-subtitle">${subtitle}</p></header>`;
@@ -81,33 +81,120 @@ export function render(section, state) {
   }
 
 
-  if (section === "equipo") return head("04 · MISIÓN COLABORATIVA", "El clan (la hermandad) necesita un informe", "Ahora el trabajo se traslada al motor de base de datos: el equipo construirá y ejecutará su consulta SQL.") +
-    `<section class="mission-card"><p class="eyebrow">MISIÓN DE EQUIPO · TRABAJO EN MYSQL</p><h2>¿Quiénes dominan cada oficio?</h2><p>El clan necesita un informe con todos sus personajes y las profesiones que han desarrollado. Si un personaje todavía no tiene una profesión, también debe aparecer en el resultado.</p>
-    <div class="mission-callout"><strong>En esta etapa sí trabajarás con la base de datos real.</strong><span>El docente compartirá la base Academia Azeroth y las indicaciones para conectarse. La ejecución se realizará en MySQL Workbench o en el cliente SQL que se indique.</span></div>
-    <h3>Desarrollo de la misión</h3><ol><li>Conecten el motor de base de datos y seleccionen <code>academia_azeroth</code>.</li><li>Revisen las tablas PERSONAJE, PERSONAJE_PROFESION y PROFESION.</li><li>Identifiquen cómo la tabla puente representa la relación N:N.</li><li>Construyan una consulta que muestre nombre del personaje, profesión y nivel de habilidad.</li><li>Utilicen el JOIN que permita conservar a los personajes aunque no tengan profesiones.</li><li>Ejecuten la consulta y revisen los valores NULL que aparezcan.</li></ol>
-    <div class="deliverable"><b>Producto esperado</b><span>Una consulta SQL ejecutada, evidencia del resultado y una explicación breve de las tablas y JOIN utilizados.</span></div></section>
-    <div class="grid-2"><section class="panel"><h2>Organización del equipo</h2><p>Analista · Diseñador SQL · Verificador · Vocero</p><p class="muted">Distribuyan las tareas: revisar relaciones, construir la consulta, comprobar el resultado y explicar la decisión.</p></section><section class="panel"><h2>Pista para comenzar</h2><button class="secondary-btn" data-hint>Mostrar pista</button><p id="hint" class="muted"></p><p class="muted">La tabla puente conecta PERSONAJE con PROFESION y almacena el nivel de habilidad de cada oficio.</p></section></div>
-    <section class="teacher-note"><strong>Transición al cierre:</strong> al terminar la misión, detengan el trabajo en equipo. El docente realizará una demostración guiada de INNER JOIN, LEFT JOIN y RIGHT JOIN en el motor SQL, utilizando las tablas PERSONAJE, RAZA y FACCION.</section>
-    <button class="primary-btn section-next" data-go="cierre">Continuar a la demostración SQL</button>`;
 
-  if (section === "cierre") return head("05 · DEMOSTRACIÓN Y DESAFÍO FINAL", "La última prueba de la forja", "Primero observaremos las consultas ejecutadas en el motor SQL. Después, cada persona resolverá tres desafíos para demostrar que distingue los JOIN.") +
-    `<section class="panel teacher-demo"><p class="eyebrow">DEMOSTRACIÓN GUIADA · A CARGO DEL DOCENTE</p><h2>Volvemos a MySQL</h2><p>El docente abrirá la base <code>academia_azeroth</code> en el motor SQL y ejecutará estas consultas. Antes de cada ejecución, invita al curso a predecir qué registros aparecerán y cuáles podrían quedar fuera.</p>
-    <div class="teacher-query"><div class="query-heading"><span class="query-icon">01</span><div><h3>INNER JOIN · coincidencias</h3><p>Personajes que tienen raza y facción relacionadas.</p></div></div>${sql(joinDefinitions.INNER.sql)}<p class="query-prompt">Pregunta al curso: ¿qué ocurre con un personaje que todavía no tiene raza?</p></div>
-    <div class="teacher-query"><div class="query-heading"><span class="query-icon">02</span><div><h3>LEFT JOIN · conservar personajes</h3><p>Todos los personajes, incluso los que no tienen raza asignada.</p></div></div>${sql(joinDefinitions.LEFT.sql)}<p class="query-prompt">Pregunta al curso: ¿por qué Rukha aparece con NULL en los datos de raza y facción?</p></div>
-    <div class="teacher-query"><div class="query-heading"><span class="query-icon">03</span><div><h3>RIGHT JOIN · conservar razas</h3><p>Todas las razas, aunque alguna todavía no tenga personajes.</p></div></div>${sql(joinDefinitions.RIGHT.sql)}<p class="query-prompt">Pregunta al curso: ¿por qué Goblin y Pandaren aparecen aunque no tengan personajes?</p></div>
-    <p class="demo-note">Los resultados deben mostrar 7 filas con INNER JOIN, 8 con LEFT JOIN y 9 con RIGHT JOIN, considerando los datos de práctica entregados.</p></section>
-    <section class="final-challenge"><div class="sword-mark" aria-hidden="true">⚔ ⚔</div><p class="eyebrow">DESAFÍO FINAL · TRES PRUEBAS</p><h2>El maestro de la forja te desafía</h2><p>Resuelve las tres situaciones. Selecciona una alternativa y comprueba cada respuesta. Cada acierto enciende una espada.</p>
+  if (section === "equipo") {
+    const characterRows = personajes.map(p => ({
+      id_personaje: p.id, nombre: p.nombre, clase: p.clase, nivel: p.nivel, id_raza: p.raza ?? "NULL"
+    }));
+    const raceRows = razas.map(r => ({
+      id_raza: r.id, nombre: r.nombre, id_faccion: r.faccion
+    }));
+    const tasks = [
+      {
+        id: "01", title: "Personajes con raza asignada",
+        statement: "El clan quiere un listado con el nombre, la clase, el nivel y la raza de los personajes que tienen una raza registrada.",
+        hint: "El informe debe mostrar solamente las filas que tengan coincidencia entre PERSONAJE y RAZA."
+      },
+      {
+        id: "02", title: "Todos los personajes",
+        statement: "Ahora se necesita incluir a todos los personajes, incluso aquellos que todavía no tienen una raza asignada. En ese caso, los datos de raza deben aparecer como NULL.",
+        hint: "La tabla que contiene a todos los personajes debe conservarse completa y ocupar el lado izquierdo de la consulta."
+      },
+      {
+        id: "03", title: "Censo completo de razas",
+        statement: "Preparen un listado con todas las razas y los personajes que pertenecen a cada una. Las razas sin personajes también deben aparecer.",
+        hint: "Comiencen la consulta con PERSONAJE en FROM. La tabla RAZA debe quedar a la derecha del JOIN que conserva todas sus filas."
+      },
+      {
+        id: "04", title: "Personajes, razas y facciones",
+        statement: "El clan solicita un informe que muestre el nombre del personaje, su raza, la facción a la que pertenece y la capital de esa facción. Consideren solo registros que tengan sus relaciones completas.",
+        hint: "Se necesitan dos uniones consecutivas: PERSONAJE con RAZA y luego RAZA con FACCION. Cada unión requiere su propia condición ON."
+      },
+      {
+        id: "05", title: "Profesiones de todos los personajes",
+        statement: "Construyan un informe con todos los personajes, las profesiones que han aprendido y su nivel de habilidad. Los personajes sin profesión también deben permanecer en el resultado.",
+        hint: "La consulta pasa por PERSONAJE_PROFESION. Mantengan PERSONAJE como tabla principal y revisen qué ocurre cuando no existe un registro asociado."
+      },
+      {
+        id: "06", title: "Personajes sin profesión",
+        statement: "Identifiquen qué personajes todavía no tienen ninguna profesión registrada. El resultado debe mostrar únicamente sus nombres.",
+        hint: "Pueden conservar todos los personajes con una unión externa y luego filtrar los registros donde la clave del lado de PERSONAJE_PROFESION sea NULL."
+      }
+    ];
+    const taskCards = tasks.map(task => `
+      <article class="sql-task">
+        <div class="sql-task-head"><span>CONSULTA ${task.id}</span><span>SQL</span></div>
+        <h3>${task.title}</h3>
+        <p>${task.statement}</p>
+        <button class="hint-button" type="button" data-task-hint="${task.id}">Ver pista</button>
+        <p class="task-hint" id="task-hint-${task.id}" hidden>${task.hint}</p>
+      </article>`).join("");
+
+    return head("04 · MISIÓN COLABORATIVA", "El clan (la hermandad) necesita un informe", "Primero resuelvan el caso en la página. Después, lleven el trabajo al motor MySQL.") +
+      `<section class="panel mission-brief">
+        <p class="eyebrow">CASO DEL CLAN · DESAFÍO EN PANTALLA</p>
+        <h2>Un informe para todos los personajes</h2>
+        <p>El clan necesita consultar el nombre, la clase, el nivel y la raza de <strong>todos</strong> sus personajes. Si un personaje todavía no tiene una raza asignada, igualmente debe aparecer en el informe.</p>
+        <div class="mission-tables">
+          ${table("PERSONAJE", [["id_personaje","ID personaje"],["nombre","Nombre"],["clase","Clase"],["nivel","Nivel"],["id_raza","ID raza (FK)"]], characterRows, "mission-personajes")}
+          ${table("RAZA", [["id_raza","ID raza"],["nombre","Nombre"],["id_faccion","ID facción (FK)"]], raceRows, "mission-razas")}
+        </div>
+        <div class="mission-question">
+          <p class="section-kicker">RESUELVE CON TU EQUIPO</p>
+          <h3>¿Qué tipo de JOIN utilizarías?</h3>
+          <p>Selecciona la alternativa y justifica por qué ese JOIN permite cumplir el requerimiento.</p>
+          <div class="choice-row mission-choices">
+            <button class="small-choice ${state.mission?.choice === "INNER" ? "selected" : ""}" data-mission-choice="INNER">INNER JOIN</button>
+            <button class="small-choice ${state.mission?.choice === "LEFT" ? "selected" : ""}" data-mission-choice="LEFT">LEFT JOIN</button>
+            <button class="small-choice ${state.mission?.choice === "RIGHT" ? "selected" : ""}" data-mission-choice="RIGHT">RIGHT JOIN</button>
+          </div>
+          <div class="field-group mission-justification">
+            <label for="mission-justification">Justificación del equipo</label>
+            <textarea id="mission-justification" rows="3" placeholder="Explica qué tabla debe conservarse y por qué...">${esc(state.mission?.justification || "")}</textarea>
+          </div>
+          <div class="mission-hint-row"><button class="hint-button" type="button" data-mission-hint>Mostrar pista</button><p id="mission-hint" class="task-hint" hidden>Fíjense en qué tabla contiene a todos los personajes. ¿A qué lado de JOIN debe quedar para que ninguno desaparezca?</p></div>
+          <button class="primary-btn mission-check" type="button" data-mission-check>Comprobar propuesta</button>
+          <div id="mission-feedback" class="answer-feedback ${state.mission?.feedbackType || ""}" aria-live="polite">${esc(state.mission?.feedback || "Seleccionen una alternativa y escriban una justificación para revisar su propuesta.")}</div>
+        </div>
+      </section>
+      <section class="panel mysql-practice">
+        <p class="eyebrow">AHORA TE TOCA TRABAJAR A TI</p>
+        <h2>Volvemos a MySQL</h2>
+        <p>Abran MySQL Workbench o el cliente SQL indicado por el docente. Utilicen la base de datos <strong>Academia de Azeroth</strong> disponible en el Aula Virtual y resuelvan los siguientes enunciados directamente en el motor.</p>
+        <div class="mysql-instructions">
+          <div><b>01</b><span>Conéctense a la instancia indicada y seleccionen la base de datos.</span></div>
+          <div><b>02</b><span>Escriban y ejecuten una consulta SQL para cada enunciado.</span></div>
+          <div><b>03</b><span>Revisen las filas devueltas y los valores NULL.</span></div>
+          <div><b>04</b><span>Justifiquen brevemente el JOIN elegido en cada consulta.</span></div>
+        </div>
+        <div class="sql-task-grid">${taskCards}</div>
+        <div class="deliverable"><b>Producto esperado</b><span>Un archivo SQL con las seis consultas numeradas y comentadas, listas para ejecutar y revisar.</span></div>
+      </section>
+      <div class="footer-actions"><button class="primary-btn" data-go="demostracion">Continuar a la puesta en común</button></div>`;
+  }
+
+  if (section === "demostracion") return head("05 · PUESTA EN COMÚN", "Volvemos a revisar los JOIN", "Después del trabajo en MySQL, revisamos las tres consultas principales y comparamos los resultados.") +
+    `<section class="panel teacher-demo"><p class="eyebrow">DEMOSTRACIÓN GUIADA · A CARGO DEL DOCENTE</p><h2>Revisemos las consultas en el motor SQL</h2><p>Ejecuta cada consulta en MySQL con la base Academia de Azeroth. Antes de mostrar el resultado, pide al curso que anticipe qué registros aparecerán y cuáles podrían quedar fuera.</p>
+      <div class="teacher-query"><div class="query-heading"><span class="query-icon">01</span><div><h3>INNER JOIN · solo coincidencias</h3><p>Personajes que tienen una raza y una facción relacionadas.</p></div></div>${sql(joinDefinitions.INNER.sql)}<p class="query-prompt">¿Qué registros no aparecen en este resultado? ¿Por qué?</p></div>
+      <div class="teacher-query"><div class="query-heading"><span class="query-icon">02</span><div><h3>LEFT JOIN · conservar personajes</h3><p>Todos los personajes, incluso los que no tienen raza asignada.</p></div></div>${sql(joinDefinitions.LEFT.sql)}<p class="query-prompt">¿Por qué Rukha permanece en el resultado y qué significan los valores NULL?</p></div>
+      <div class="teacher-query"><div class="query-heading"><span class="query-icon">03</span><div><h3>RIGHT JOIN · conservar razas</h3><p>Todas las razas, aunque alguna todavía no tenga personajes.</p></div></div>${sql(joinDefinitions.RIGHT.sql)}<p class="query-prompt">¿Por qué Goblin y Pandaren aparecen aunque no tengan personajes?</p></div>
+      <p class="demo-note">Con los datos del script de práctica, los resultados esperados son 7 filas con INNER JOIN, 8 con LEFT JOIN y 9 con RIGHT JOIN.</p>
+    </section>
+    <section class="panel"><h2>Preguntas para cerrar la demostración</h2><ol><li>¿Qué determina qué tabla se conserva en un LEFT JOIN o RIGHT JOIN?</li><li>¿Qué diferencia observan entre los registros que devuelve INNER JOIN y los JOIN externos?</li><li>¿Qué nos informa la presencia de NULL en el resultado?</li></ol></section>
+    <button class="primary-btn section-next" data-go="desafio">Ir al desafío final</button>`;
+
+  if (section === "desafio") return head("06 · CIERRE METACOGNITIVO", "El maestro de la forja te desafía", "Tres pruebas para demostrar que puedes distinguir cuándo utilizar INNER, LEFT y RIGHT JOIN.") +
+    `<section class="final-challenge"><div class="sword-mark" aria-hidden="true">⚔ ⚔ ⚔</div><p class="eyebrow">DESAFÍO FINAL · TRES PRUEBAS</p><h2>El maestro de la forja te pone a prueba</h2><p>Lee cada situación, selecciona una alternativa y comprueba tu razonamiento. Cada respuesta correcta encenderá una espada.</p>
     <div class="forge-progress" id="forge-progress" aria-live="polite">0 de 3 desafíos superados</div>
     <div class="forge-grid">
       <article class="forge-question" data-forge-card="inner"><div class="forge-question-head"><span class="forge-number">ESPADA I</span><span class="forge-symbol">⚔</span></div><h3>La unión de los elegidos</h3><p>Necesitamos un listado que incluya únicamente personajes que tengan una raza relacionada. ¿Qué JOIN selecciona solo las filas con coincidencia?</p><div class="forge-choices"><button class="small-choice" data-forge="inner" data-choice="INNER">INNER JOIN</button><button class="small-choice" data-forge="inner" data-choice="LEFT">LEFT JOIN</button><button class="small-choice" data-forge="inner" data-choice="RIGHT">RIGHT JOIN</button></div><div class="forge-actions"><button class="primary-btn forge-check" data-forge-check="inner">Comprobar respuesta</button></div><div id="forge-feedback-inner" class="final-feedback" aria-live="polite">Selecciona tu respuesta.</div></article>
       <article class="forge-question" data-forge-card="left"><div class="forge-question-head"><span class="forge-number">ESPADA II</span><span class="forge-symbol">⚔</span></div><h3>Nadie queda atrás</h3><p>Queremos mostrar todos los personajes, incluso a Rukha, que aún no tiene raza. PERSONAJE está a la izquierda de la consulta. ¿Qué JOIN corresponde?</p><div class="forge-choices"><button class="small-choice" data-forge="left" data-choice="INNER">INNER JOIN</button><button class="small-choice" data-forge="left" data-choice="LEFT">LEFT JOIN</button><button class="small-choice" data-forge="left" data-choice="RIGHT">RIGHT JOIN</button></div><div class="forge-actions"><button class="primary-btn forge-check" data-forge-check="left">Comprobar respuesta</button></div><div id="forge-feedback-left" class="final-feedback" aria-live="polite">Selecciona tu respuesta.</div></article>
       <article class="forge-question" data-forge-card="right"><div class="forge-question-head"><span class="forge-number">ESPADA III</span><span class="forge-symbol">⚔</span></div><h3>Todas las razas cuentan</h3><p>Necesitamos listar todas las razas, aunque algunas no tengan personajes. La consulta comienza con PERSONAJE y RAZA está a la derecha. ¿Qué JOIN conserva ese lado?</p><div class="forge-choices"><button class="small-choice" data-forge="right" data-choice="INNER">INNER JOIN</button><button class="small-choice" data-forge="right" data-choice="LEFT">LEFT JOIN</button><button class="small-choice" data-forge="right" data-choice="RIGHT">RIGHT JOIN</button></div><div class="forge-actions"><button class="primary-btn forge-check" data-forge-check="right">Comprobar respuesta</button></div><div id="forge-feedback-right" class="final-feedback" aria-live="polite">Selecciona tu respuesta.</div></article>
     </div>
-    <div class="forge-victory" id="forge-victory" hidden><div class="victory-swords">⚔ ⚔</div><h2>¡Forja superada!</h2><p>Has distinguido cuándo conservar las coincidencias, la tabla izquierda y la tabla derecha.</p></div>
+    <div class="forge-victory" id="forge-victory" hidden><div class="victory-swords">⚔ ⚔ ⚔</div><h2>¡Forja superada!</h2><p>Has distinguido cuándo conservar las coincidencias, la tabla izquierda y la tabla derecha.</p></div>
     </section>`;
-
   return head("GUÍA DEL FACILITADOR", "Orientaciones para conducir la sesión", "Secuencia, preguntas y evidencias para acompañar el aprendizaje.") +
-    `<section class="panel"><h2>Planificación sugerida</h2><div class="timeline"><div>0–8 min · Activación y predicciones</div><div>8–20 min · Modelo relacional y tablas</div><div>20–40 min · JOIN visual y consulta SQL</div><div>40–58 min · Simulador y verificación</div><div>58–80 min · Misión colaborativa</div><div>80–90 min · Demostración SQL y prueba de la forja</div></div></section>
+    `<section class="panel"><h2>Planificación sugerida</h2><div class="timeline"><div>0–8 min · Activación y predicciones</div><div>8–20 min · Modelo relacional y tablas</div><div>20–40 min · JOIN visual y consulta SQL</div><div>40–58 min · Simulador y verificación</div><div>58–80 min · Misión colaborativa</div><div>80–90 min · Puesta en común y cierre metacognitivo</div></div></section>
     <section class="panel"><h2>Preguntas para verificar comprensión</h2><ul><li>¿Qué tabla queda a la izquierda de JOIN?</li><li>¿Qué registros se conservan aunque no exista coincidencia?</li><li>¿Por qué aparece NULL en algunas columnas?</li><li>¿Qué claves permiten relacionar las tres tablas?</li></ul></section>
     <section class="panel"><h2>Participación</h2><p>Solicitar primero una predicción, dar tiempo para pensar y luego mostrar el resultado. Permitir respuestas orales, escritas o en pareja.</p></section>`;
 }

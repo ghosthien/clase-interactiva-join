@@ -51,7 +51,7 @@ export function render(section, state) {
     <div class="rule-grid"><div><b>PERSONAJE → RAZA</b><span>Cada personaje activo tiene una raza asignada.</span></div><div><b>RAZA → FACCION</b><span>Cada raza pertenece a una facción.</span></div><div><b>FACCION → RAZAS</b><span>Una facción puede reunir varias razas.</span></div></div>
     <p class="muted">Relaciones: PERSONAJE.id_raza → RAZA.id_raza y RAZA.id_faccion → FACCION.id_faccion.</p></div>
     ${modelTables()}
-    <section class="panel poll-panel"><h2>Pregunta para conversar</h2><p>Si una raza todavía no tiene personajes, ¿debería aparecer al consultar todas las razas?</p><div class="choice-row"><button class="small-choice" data-poll="si">Sí</button><button class="small-choice" data-poll="no">No</button></div><div id="poll-feedback" class="answer-feedback" aria-live="polite">Selecciona una respuesta para ver la retroalimentación.</div></section>
+    <section class="panel poll-panel"><h2>Pregunta para conversar</h2><p>La Academia necesita mostrar todas las razas registradas, incluso aquellas que todavía no tienen personajes asociados. ¿Qué tipo de JOIN permite obtener ese resultado?</p><div class="choice-row"><button class="small-choice" data-poll="LEFT">LEFT JOIN</button><button class="small-choice" data-poll="RIGHT">RIGHT JOIN</button></div><div id="poll-feedback" class="answer-feedback" aria-live="polite">Selecciona el tipo de JOIN que utilizarías.</div></section>
     <button class="primary-btn" data-go="conceptos">Continuar</button>`;
 
   if (section === "conceptos") return head("02 · MODELO Y CONCEPTOS", "Tres tablas, una relación", "Observa cómo una consulta puede reunir atributos que están almacenados en tablas diferentes.") +

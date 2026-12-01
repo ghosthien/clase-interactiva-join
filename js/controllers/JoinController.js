@@ -1,10 +1,17 @@
 import { render } from "../views/JoinView.js";
 const root = document.getElementById("app");
-const state = { join: "INNER", confidence: 0, poll: null, answer: null, final: null, finalRevealed: false };
+const state = { join: "INNER", confidence: 0, poll: null, answer: null, forge: { inner: { choice: null, done: false }, left: { choice: null, done: false }, right: { choice: null, done: false } } };
 let current = "inicio";
 const sections = ["inicio","activacion","conceptos","laboratorio","equipo","cierre","docente"];
 const labels = ["INICIO","ACTIVACIÓN","CONCEPTOS","SIMULADOR","MISIÓN EN EQUIPO","CIERRE","GUÍA DOCENTE"];
 
+function updateForgeProgress() {
+  const solved = Object.values(state.forge).filter(item => item.done).length;
+  const counter = document.getElementById("forge-progress");
+  if (counter) counter.textContent = solved + " de 3 desafíos superados";
+  const victory = document.getElementById("forge-victory");
+  if (victory) victory.hidden = solved !== 3;
+}
 function show(section) {
   current = section;
   root.innerHTML = render(section, state);
@@ -53,22 +60,55 @@ root.addEventListener("click", e => {
   if (b.hasAttribute("data-solution")) {
     const el = document.getElementById("solution"); el.hidden = !el.hidden; return;
   }
-  if (b.dataset.final) {
-    state.final = b.dataset.final; state.finalRevealed = false;
-    document.querySelectorAll("[data-final]").forEach(x => x.classList.toggle("selected", x === b));
-    document.getElementById("final-feedback").className = "final-feedback";
-    document.getElementById("final-feedback").textContent = "Alternativa seleccionada. Pulsa «Comprobar respuesta».";
+  if (b.dataset.choice && b.dataset.forge) {
+    const key = b.dataset.forge;
+    if (!state.forge[key]) return;
+    state.forge[key].choice = b.dataset.choice;
+    state.forge[key].done = false;
+    const card = b.closest("[data-forge-card]");
+    card.querySelectorAll("[data-forge]").forEach(option =>
+      option.classList.toggle("selected", option === b)
+    );
+    const feedback = document.getElementById("forge-feedback-" + key);
+    feedback.className = "final-feedback";
+    feedback.textContent = "Alternativa seleccionada. Pulsa «Comprobar respuesta».";
+    updateForgeProgress();
     return;
   }
-  if (b.hasAttribute("data-reveal")) {
-    const el = document.getElementById("final-feedback");
-    if (!state.final) { el.textContent = "Primero selecciona una alternativa."; el.className = "final-feedback is-incorrect"; return; }
-    state.finalRevealed = true;
-    const ok = state.final === "RIGHT";
-    el.className = "final-feedback " + (ok ? "is-correct victory" : "is-incorrect");
-    el.innerHTML = ok
-      ? "<div class='victory-sword'>⚔</div><strong>¡Excelente! Respuesta correcta.</strong><p>RIGHT JOIN conserva todas las filas de la tabla situada a su derecha: RAZA. Las razas sin personajes también aparecen.</p>"
-      : "<strong>Inténtalo nuevamente.</strong><p>PERSONAJE está primero y por tanto a la izquierda. La tabla que queremos conservar es RAZA, que está a la derecha. ¿Qué JOIN conserva ese lado?</p>";
+  if (b.dataset.forgeCheck) {
+    const key = b.dataset.forgeCheck;
+    const selection = state.forge[key]?.choice;
+    const feedback = document.getElementById("forge-feedback-" + key);
+    if (!selection) {
+      feedback.className = "final-feedback is-incorrect";
+      feedback.textContent = "Primero selecciona una alternativa.";
+      return;
+    }
+    const answers = {
+      inner: {
+        correct: "INNER",
+        success: "INNER JOIN devuelve únicamente las filas que tienen coincidencia en las tablas relacionadas.",
+        explanation: "Para obtener solo los registros coincidentes, utiliza INNER JOIN."
+      },
+      left: {
+        correct: "LEFT",
+        success: "LEFT JOIN conserva todas las filas de PERSONAJE, que está a la izquierda. Rukha permanece en el resultado y sus datos de raza aparecen como NULL.",
+        explanation: "Como debemos conservar todos los personajes y PERSONAJE está a la izquierda, corresponde LEFT JOIN."
+      },
+      right: {
+        correct: "RIGHT",
+        success: "RIGHT JOIN conserva todas las filas de RAZA, que está a la derecha. Goblin y Pandaren aparecen aunque no tengan personajes.",
+        explanation: "Como RAZA está a la derecha y necesitamos conservar todas sus filas, corresponde RIGHT JOIN."
+      }
+    };
+    const item = answers[key];
+    const ok = selection === item.correct;
+    state.forge[key].done = ok;
+    feedback.className = "final-feedback " + (ok ? "is-correct" : "is-incorrect");
+    feedback.innerHTML = ok
+      ? "<div class='victory-sword'>⚔</div><strong>¡Correcto!</strong><p>" + item.success + "</p>"
+      : "<strong>Respuesta no correcta.</strong><p>" + item.explanation + " Inténtalo nuevamente.</p>";
+    updateForgeProgress();
     return;
   }
 });

@@ -1,4 +1,4 @@
-import { render } from "../views/JoinView.js";
+import { render } from "../views/JoinView.js?v=20261130-forja3";
 const root = document.getElementById("app");
 const state = { join: "INNER", confidence: 0, poll: null, answer: null, forge: { inner: { choice: null, done: false }, left: { choice: null, done: false }, right: { choice: null, done: false } } };
 let current = "inicio";

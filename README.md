@@ -10,7 +10,7 @@ Proyecto didáctico interactivo para trabajar **INNER JOIN, LEFT JOIN y RIGHT JO
 5. Usa `sql/02_consultas_join.sql` para revisar los 30 ejemplos de consultas.
 6. Durante la misión colaborativa, trabaja en MySQL Workbench con la base `academia_azeroth` entregada por el docente.
 
-**Requisito:** MySQL 8.0 o superior. El script configura `utf8mb4` y `utf8mb4_general_ci`, utiliza InnoDB, claves primarias, claves foráneas e índices. La ejecución del script elimina y vuelve a crear las tablas del esquema.
+**Requisito:** MySQL 8.0.16 o superior. El script configura `utf8mb4` y `utf8mb4_general_ci`, utiliza InnoDB, claves primarias, claves foráneas e índices. La ejecución del script elimina y vuelve a crear las tablas del esquema.
 
 ## Estructura
 - `index.html`: punto de entrada.

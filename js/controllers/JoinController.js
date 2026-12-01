@@ -1,4 +1,4 @@
-import { render } from "../views/JoinView.js?v=20261130-mision6";
+import { render } from "../views/JoinView.js?v=20261130-mision6b";
 const root = document.getElementById("app");
 const state = { join: "INNER", confidence: 0, poll: null, answer: null, mission: { choice: null, justification: "", feedback: "", feedbackType: "" }, forge: { inner: { choice: null, done: false }, left: { choice: null, done: false }, right: { choice: null, done: false } } };
 let current = "inicio";

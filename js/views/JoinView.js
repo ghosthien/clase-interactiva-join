@@ -1,4 +1,4 @@
-import { factions, razas, personajes, joinPersonajeRazaFaccion, joinDefinitions } from "../models/JoinModel.js?v=20261130-mision6";
+import { factions, razas, personajes, joinPersonajeRazaFaccion, joinDefinitions } from "../models/JoinModel.js?v=20261130-mision6b";
 
 const esc = value => String(value ?? "NULL").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const head = (kicker, title, subtitle) => `<header class="page-head"><p class="section-kicker">${kicker}</p><h1 class="page-title">${title}</h1><p class="page-subtitle">${subtitle}</p></header>`;

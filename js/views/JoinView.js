@@ -17,7 +17,7 @@ function joinDiagram(tipo) {
   const labels = { INNER: "Solo la intersección", LEFT: "Todo el conjunto izquierdo", RIGHT: "Todo el conjunto derecho" };
   return `<div class="join-visual join-${tipo.toLowerCase()}">
     <svg viewBox="0 0 520 230" role="img" aria-label="Diagrama de conjuntos para ${tipo} JOIN">
-      <defs><clipPath id="leftCircle"><circle cx="205" cy="110" r="82"/></clipPath></defs>
+      <defs><clipPath id="rightCircle"><circle cx="315" cy="110" r="82"/></clipPath></defs>
       <circle class="set-left" cx="205" cy="110" r="82"/>
       <circle class="set-right" cx="315" cy="110" r="82"/>
       <g class="join-fill"><circle cx="205" cy="110" r="82" /></g>

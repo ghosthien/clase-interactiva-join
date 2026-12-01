@@ -2,7 +2,7 @@
 -- MySQL 8.0.16+
 -- Progresión: relaciones simples, filtros, múltiples JOIN y agrupaciones.
 -- Recursos trabajados: CONCAT(), COUNT(), WHERE, ORDER BY, GROUP BY y HAVING.
--- No se utilizan COALESCE(), GROUP_CONCAT(), ROUND(), SUM(), AVG() ni funciones similares.
+-- Se priorizan consultas legibles con las herramientas abordadas en clases.
 
 USE academia_azeroth;
 

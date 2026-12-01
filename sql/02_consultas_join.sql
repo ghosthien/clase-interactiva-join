@@ -1,5 +1,5 @@
 -- LA FORJA DEL JOIN | 30 CONSULTAS DE PRÁCTICA Y REFERENCIA
--- MySQL 8.0+ | 10 INNER + 10 LEFT + 10 RIGHT JOIN.
+-- MySQL 8.0.16+ | 10 INNER + 10 LEFT + 10 RIGHT JOIN.
 -- Progresión: coincidencias -> múltiples tablas -> filtros ->
 -- CONCAT/GROUP_CONCAT -> GROUP BY/HAVING/ORDER BY.
 USE academia_azeroth;

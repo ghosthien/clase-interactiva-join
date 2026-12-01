@@ -29,7 +29,7 @@ No requiere Node.js, compilación ni credenciales. El simulador del navegador tr
 - Activación de conocimientos previos.
 - Explicación de INNER, LEFT y RIGHT JOIN.
 - Simulador de resultados y valores NULL.
-- Misión colaborativa: resolución visual de un caso con PERSONAJE y RAZA, seguida de seis ejercicios en MySQL sobre la base entregada por el docente.
+- Misión colaborativa: resolución visual de un caso con PERSONAJE y RAZA, seguida de seis ejercicios SQL sobre la base del Aula Virtual. Incluye pistas y un producto esperado.
 - Puesta en común docente con consultas INNER JOIN, LEFT JOIN y RIGHT JOIN.
 - Cierre metacognitivo independiente con tres desafíos interactivos, uno por cada tipo de JOIN.
 - Guía del facilitador.

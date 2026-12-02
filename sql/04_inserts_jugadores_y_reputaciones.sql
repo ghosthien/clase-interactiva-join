@@ -11,7 +11,7 @@ USE academia_azeroth;
 SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------
--- 1. FACCIONES DE REPUTACIÓN (50 organizaciones)
+-- 1. FACCIONES DE REPUTACIÓN (51 organizaciones)
 -- ---------------------------------------------------------
 CREATE TABLE IF NOT EXISTS faccion_reputacion (
  id_faccion_reputacion SMALLINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -778,7 +778,7 @@ ON DUPLICATE KEY UPDATE puntos_reputacion=VALUES(puntos_reputacion),
 -- Debe devolver 150:
 -- SELECT COUNT(*) AS total_relaciones_profesion FROM personaje_profesion;
 --
--- Debe devolver 50:
+-- Debe devolver 51:
 -- SELECT COUNT(*) AS total_facciones_reputacion FROM faccion_reputacion;
 --
 -- Debe devolver 150:

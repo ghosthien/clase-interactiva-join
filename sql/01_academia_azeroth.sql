@@ -137,7 +137,7 @@ CREATE TABLE receta_alquimia (
 -- 8. FACCIONES DE REPUTACIÓN
 -- Son organizaciones independientes de Alianza y Horda.
 -- =========================================================
-CREATE TABLE IF NOT EXISTS faccion_reputacion (
+CREATE TABLE faccion_reputacion (
  id_faccion_reputacion SMALLINT AUTO_INCREMENT PRIMARY KEY,
  nombre VARCHAR(80) NOT NULL UNIQUE,
  sede VARCHAR(100) NOT NULL,
@@ -148,7 +148,7 @@ CREATE TABLE IF NOT EXISTS faccion_reputacion (
 -- 9. PERSONAJE_FACCION
 -- Un personaje puede acumular reputación con varias organizaciones.
 -- =========================================================
-CREATE TABLE IF NOT EXISTS personaje_faccion (
+CREATE TABLE personaje_faccion (
  id_personaje INT NOT NULL,
  id_faccion_reputacion SMALLINT NOT NULL,
  puntos_reputacion INT NOT NULL DEFAULT 0,
